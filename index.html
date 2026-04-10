@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>当代学生精神状态确诊图鉴 | NMPT</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: #F4F5F9; color: #1D1D1F; margin: 0; padding: 20px; 
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden;
+        }
+        .container { 
+            background: #FFFFFF; max-width: 680px; width: 100%; border-radius: 28px; 
+            padding: 50px 30px; box-shadow: 0 25px 70px rgba(0,0,0,0.05); 
+            text-align: center; border: 1px solid #EAECEF; position: relative; overflow: hidden;
+        }
+        h1 { color: #1D1D1F; font-size: 36px; font-weight: 900; margin-bottom: 10px; letter-spacing: -1px; }
+        .subtitle { color: #71717A; font-size: 15px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .name-input-group { position: relative; width: 85%; margin: 0 auto 30px auto; }
+        .name-input { width: 100%; padding: 18px 25px; font-size: 16px; border: 2px solid #EAECEF; border-radius: 16px; text-align: center; outline: none; transition: 0.3s; font-weight: bold;}
+        .name-input:focus { border-color: #007AFF; box-shadow: 0 0 0 4px rgba(0,122,255,0.1); }
+        
+        .btn { display: inline-block; background: #18181B; color: #FFFFFF; padding: 18px 45px; border: none; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 85%; }
+        .btn:hover { background: #3F3F46; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .btn-outline { background: #F4F5F9; color: #18181B; margin-top: 20px; border: 1px solid #E4E4E7;}
+        .btn-gold { background: linear-gradient(135deg, #3B82F6, #8B5CF6); margin-top: 30px; width: 100%; border-radius: 16px; color: white;}
+        
+        .question-box { display: none; text-align: left; }
+        .slide-container { transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease; }
+        .slide-out-left { transform: translateX(-50px); opacity: 0; }
+        .slide-in-right { transform: translateX(50px); opacity: 0; animation: slideIn 0.4s forwards cubic-bezier(0.25, 1, 0.5, 1); }
+        @keyframes slideIn { to { transform: translateX(0); opacity: 1; } }
+
+        .progress { color: #8B5CF6; font-weight: 800; margin-bottom: 25px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;}
+        .q-title { font-size: 21px; font-weight: 800; margin-bottom: 30px; color: #18181B; line-height: 1.6; }
+        .option { display: block; width: 100%; padding: 20px 25px; margin: 12px 0; background: #F4F5F9; color: #18181B; border: 2px solid transparent; border-radius: 16px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.2s; text-align: left; line-height: 1.4; }
+        .option:hover { border-color: #8B5CF6; background: #F5F3FF; transform: translateX(5px); }
+        
+        .result-box { display: none; animation: fadeIn 1s ease; }
+        .char-card { background: #FFFFFF; border-radius: 28px; padding: 40px; border: 1px solid #EAECEF; position: relative; margin-bottom: 25px; box-shadow: 0 15px 45px rgba(0,0,0,0.03); }
+        .card-header { font-size: 14px; color: #86868B; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+        .result-type { font-size: 42px; font-weight: 900; color: #18181B; margin: 0 0 35px 0; letter-spacing: -1px; }
+        
+        .svg-container { width: 260px; height: 260px; margin: 0 auto 30px auto; position: relative; }
+        .svg-container svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1)); }
+
+        .float-anim { animation: float 4s infinite ease-in-out; transform-origin: center; }
+        .eye-blink { animation: blink 4s infinite; transform-origin: center; }
+        .tear-drop { animation: tearDrop 1.2s infinite linear; }
+        .drip-anim { animation: dripDrop 2s infinite linear; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
+        @keyframes tearDrop { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(20px); opacity: 1; } 100% { transform: translateY(25px); opacity: 0; } }
+        @keyframes dripDrop { 0% { transform: translateY(0); opacity: 0;} 20% {opacity: 1;} 80% { transform: translateY(30px); opacity: 1;} 100% {transform: translateY(35px); opacity: 0;}}
+
+        .card-traits { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; text-align: left; }
+        .trait-item { background: #FAFAFA; padding: 12px 18px; border-radius: 14px; border: 1px solid #F4F4F5; }
+        .trait-label { font-size: 11px; color: #52525B; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; text-transform: uppercase;}
+        .trait-bar-bg { width: 100%; height: 8px; background: #E4E4E7; border-radius: 4px; overflow: hidden; }
+        .trait-bar-fill { height: 100%; width: 0%; transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        .result-desc { text-align: left; font-size: 15px; line-height: 1.8; color: #3F3F46; background: #FAFAFA; padding: 25px; border-radius: 16px; margin-top: 25px; border: 1px solid #F4F4F5; }
+        .defeat-rate { font-size: 13px; color: #86868B; margin-top: 20px; font-weight: 600; font-style: italic;}
+        .card-badge { position: absolute; top: 30px; right: -40px; background: #EF4444; color: white; padding: 7px 50px; font-size: 12px; font-weight: 900; transform: rotate(45deg); box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+
+        #posterOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; opacity: 0; transition: 0.3s; }
+        #posterImage { max-width: 90%; max-height: 80vh; border-radius: 20px; }
+        .poster-tip { color: white; margin-top: 25px; font-size: 16px; font-weight: bold; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="home">
+        <h1>学生精神状态确诊图鉴</h1>
+        <div class="subtitle">当代校园体检：测出你的真实发疯/摆烂指数。<br>回答 20 个残酷场景，生成专属的高级矢量确诊卡。</div>
+        <div class="name-input-group">
+            <input type="text" id="userName" class="name-input" placeholder="输入你的代号 (如: 纯爱战神)" maxlength="8">
+        </div>
+        <button class="btn" onclick="startTest()">开始精神解剖</button>
+    </div>
+
+    <div id="quiz" class="question-box">
+        <div id="slideArea" class="slide-container">
+            <div class="progress" id="progressText">进度: 1 / 20</div>
+            <div class="q-title" id="questionText">加载中...</div>
+            <div id="optionsArea"></div>
+        </div>
+    </div>
+
+    <div id="result" class="result-box">
+        <div class="char-card" id="cardBody">
+            <div class="card-badge" id="badgeLabel">NMPT 确诊</div>
+            <div class="card-header">校园临床精神状态为</div>
+            <div class="result-type" id="resultTitle">【评估中...】</div>
+            
+            <div class="svg-container" id="svgCanvas"></div>
+
+            <div class="card-traits">
+                <div class="trait-item"><div class="trait-label"><span>摆烂力 (BL)</span><span id="txtBl">0</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barBl"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>发疯值 (FF)</span><span id="txtFf">0</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barFf"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>脆皮度 (CP)</span><span id="txtCp">0</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barCp"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>伪装感 (WZ)</span><span id="txtWz">0</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barWz"></div></div></div>
+            </div>
+            
+            <div class="result-desc" id="resultDesc"></div>
+            <div class="defeat-rate" id="defeatText"></div>
+        </div>
+        <button class="btn btn-gold" onclick="generatePoster()">📸 生成我的专属图鉴卡</button>
+        <button class="btn btn-outline" onclick="location.reload()">删除记忆重新投胎</button>
+    </div>
+</div>
+
+<script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(freq, duration, type='triangle', gainVal=0.1) {
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.start(); osc.stop(audioCtx.currentTime + duration);
+    }
+
+    let userName = "", lieScore = 0, currentQ = 0;
+    // 维度: bl(摆烂), ff(发疯), cp(脆皮), wz(伪装)
+    let scores = { bl: 0, ff: 0, cp: 0, wz: 0 };
+
+    const questions = [
+        { title: "1. 早上8点有专业必修课，室友全都没起。", options: [{ text: "A. 继续睡，挂科就挂科，命要紧。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "B. 垂死病中惊坐起，爬去教室趴着睡。", scores: { bl: 10, ff: 0, cp: 15, wz: 5 } },{ text: "C. 在宿舍群发疯大叫，强行吵醒所有人。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } }] },
+        { title: "2. 期末复习周，你翻开高数课本的第一页。", options: [{ text: "A. 拍照发朋友圈‘开始复习！’，然后玩一整天手机。", scores: { bl: 15, ff: 0, cp: 0, wz: 20 } },{ text: "B. 头晕眼花，感觉心绞痛发作需要去校医院。", scores: { bl: 0, ff: 0, cp: 20, wz: 5 } },{ text: "C. 看不懂，直接撕书大吼‘我不学了！’", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } }] },
+        { title: "3. 食堂阿姨手抖，给你打的红烧肉全是大块生姜。", options: [{ text: "A. 默默挑出来吃白饭，不敢说话。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } },{ text: "B. 端着盘子去窗口理论质问阿姨。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "C. 拍照发校园表白墙吐槽，然后转头点外卖。", scores: { bl: 10, ff: 10, cp: 0, wz: 10 } }] },
+        { title: "4. 【测谎】如果学校通知暑假取消，全部留校无偿补课：", options: [{ text: "A. 太棒了！我正愁暑假没地方学习，感恩学校！", scores: { bl: 0, ff: 0, cp: 0, wz: 0 }, isLie: true },{ text: "B. 立刻去教育局官网写长文举报。", scores: { bl: 0, ff: 20, cp: 0, wz: 5 } },{ text: "C. 毁灭吧，我已经是一具尸体了。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } }] },
+        { title: "5. 离小组大作业交稿还有2小时，其他组员全在装死。", options: [{ text: "A. 在群里疯狂艾特并口吐芬芳。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "B. 一个人熬夜狂肝，最后把他们名字全删掉。", scores: { bl: 0, ff: 15, cp: 0, wz: 15 } },{ text: "C. 跟着一起装死，大不了一起挂科。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } }] },
+        { title: "6. 体测跑800/1000米，跑到一半感觉不行了。", options: [{ text: "A. 眼前发黑直接倒在塑胶跑道上等人抬。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } },{ text: "B. 开始走，并理直气壮地摆烂。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 咬牙狂奔，跑完后在终点干呕半小时。", scores: { bl: 0, ff: 10, cp: 10, wz: 15 } }] },
+        { title: "7. 舍友天天在宿舍外放抖音神曲到半夜。", options: [{ text: "A. 戴上降噪耳机和眼罩，默默忍受。", scores: { bl: 0, ff: 0, cp: 15, wz: 5 } },{ text: "B. 买个更大的音响，放更土的歌跟他对轰。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "C. 假装随口一提：‘哎呀我神经衰弱睡不着’。", scores: { bl: 0, ff: 0, cp: 0, wz: 20 } }] },
+        { title: "8. 老师上课突然点名让你回答问题，你完全没听。", options: [{ text: "A. 站起来胡言乱语，主打一个自信瞎编。", scores: { bl: 0, ff: 15, cp: 0, wz: 10 } },{ text: "B. 理直气壮地说：‘老师我不会’。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 瞬间脸红出汗，结结巴巴像犯了天条。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } }] },
+        { title: "9. 别人问你复习得怎么样了？", options: [{ text: "A. 满脸绝望：‘全都没看！天天在打游戏！’(其实刷了三遍题)", scores: { bl: 0, ff: 0, cp: 0, wz: 20 } },{ text: "B. 拿出一本崭新的书：‘这是啥课来着？’", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 破防大哭：‘真的背不下来啊！’", scores: { bl: 0, ff: 15, cp: 15, wz: 0 } }] },
+        { title: "10. 深夜12点，你突然感到一阵莫名的空虚。", options: [{ text: "A. 猛地坐起，开始背四级单词感动自己。", scores: { bl: 0, ff: 15, cp: 0, wz: 15 } },{ text: "B. 点一份高热量炸鸡外卖，吃完继续睡。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 在网易云评论区发 emo 小作文。", scores: { bl: 0, ff: 0, cp: 15, wz: 10 } }] },
+        { title: "11. 【测谎】如果学校食堂涨价，并且饭菜里吃出虫子：", options: [{ text: "A. 虫子是高蛋白，感谢学校为我补充营养！", scores: { bl: 0, ff: 0, cp: 0, wz: 0 }, isLie: true },{ text: "B. 端着盘子直接去砸后勤处办公室。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "C. 拍照发小红书，从此只吃泡面。", scores: { bl: 10, ff: 0, cp: 15, wz: 0 } }] },
+        { title: "12. 抢课系统崩溃，你没抢到必修课。", options: [{ text: "A. 在宿舍发出猴子般的尖叫并狂砸键盘。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "B. 觉得天塌了，委屈得掉眼泪。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } },{ text: "C. 没抢到拉倒，正好这学期轻松点。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } }] },
+        { title: "13. 辅导员在群里发通知，要求所有人点赞回复‘收到’。", options: [{ text: "A. 光速回复收到，绝不落下任何表现机会。", scores: { bl: 0, ff: 0, cp: 0, wz: 20 } },{ text: "B. 假装没看见，直到辅导员私聊点名。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 复制一个极其离谱的表情包发进群里破坏队形。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } }] },
+        { title: "14. 发现室友谈恋爱了，天天在宿舍煲电话粥。", options: [{ text: "A. 带上耳机装听不见，心里羡慕得要死。", scores: { bl: 0, ff: 0, cp: 15, wz: 15 } },{ text: "B. 在旁边故意发出极其怪异的噪音捣乱。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "C. 跟我有什么关系，只要别打扰我睡觉。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } }] },
+        { title: "15. 离毕业论文初稿死线还有最后一天。", options: [{ text: "A. 已经躺平，准备延毕了。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "B. 喝下四杯美式，双眼通红创造奇迹水文。", scores: { bl: 0, ff: 20, cp: 10, wz: 0 } },{ text: "C. 一边哭一边敲键盘，敲两行字抽泣一下。", scores: { bl: 0, ff: 10, cp: 20, wz: 0 } }] },
+        { title: "16. 某同学喜欢在别人面前疯狂炫耀自己保研了。", options: [{ text: "A. 表面笑嘻嘻恭喜，背地里翻白眼。", scores: { bl: 0, ff: 0, cp: 0, wz: 20 } },{ text: "B. 阴阳怪气：‘哇，那你以后一定能挣大钱吧~’", scores: { bl: 0, ff: 15, cp: 0, wz: 10 } },{ text: "C. 左耳朵进右耳朵出，这会儿我还在想中午吃啥。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } }] },
+        { title: "17. 冬天早上降温，但你有一节必须去的课。", options: [{ text: "A. 穿得像个熊，一出门还是被冻得打喷嚏闪了腰。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } },{ text: "B. 找同学代签到，被子封印了我。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 裹着被子直接冲向教室，不管别人的眼光。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } }] },
+        { title: "18. 在图书馆学习，对面的人一直在抖腿。", options: [{ text: "A. 跟着他的节奏抖，把他频率带乱。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "B. 默默收拾书包换个座位，不想惹事。", scores: { bl: 0, ff: 0, cp: 15, wz: 5 } },{ text: "C. 瞪他一眼，假装在看极度深奥的书。", scores: { bl: 0, ff: 0, cp: 0, wz: 20 } }] },
+        { title: "19. 查期末成绩的网站卡爆了。", options: [{ text: "A. 写个脚本疯狂发包DDoS教务系统。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "B. 卡就卡呗，反正是死刑早晚都要判。", scores: { bl: 20, ff: 0, cp: 0, wz: 0 } },{ text: "C. 紧张得手心出汗，心跳一百八，疯狂刷新。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } }] },
+        { title: "20. 发现自己莫名其妙多挂了一科。", options: [{ text: "A. 呆坐在椅子上，感觉人生失去了意义。", scores: { bl: 0, ff: 0, cp: 20, wz: 0 } },{ text: "B. 冲到教务处大喊大叫要求查卷子。", scores: { bl: 0, ff: 20, cp: 0, wz: 0 } },{ text: "C. 截个图发朋友圈：‘集齐七门重修召唤神龙咯~’", scores: { bl: 10, ff: 0, cp: 0, wz: 20 } }] }
+    ];
+
+    function startTest() {
+        if(!document.getElementById('userName').value.trim()) { alert("请输入你的名字或代号！"); return; }
+        userName = document.getElementById('userName').value.trim();
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('quiz').style.display = 'block';
+        renderQuestion(true);
+    }
+
+    function renderQuestion(isFirst = false) {
+        if (currentQ >= questions.length) { calculateResult(); return; }
+        const q = questions[currentQ];
+        const slideArea = document.getElementById('slideArea');
+        if(!isFirst) {
+            slideArea.classList.add('slide-out-left');
+            setTimeout(() => updateDOM(), 300);
+        } else updateDOM();
+
+        function updateDOM() {
+            document.getElementById('progressText').innerText = `精神解剖进度: ${currentQ + 1} / 20`;
+            document.getElementById('questionText').innerText = q.title;
+            const optionsArea = document.getElementById('optionsArea');
+            optionsArea.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const btn = document.createElement('button'); 
+                btn.className = 'option'; btn.innerText = opt.text;
+                btn.onclick = () => {
+                    playSound(600, 0.05, 'triangle', 0.2);
+                    if(opt.isLie) lieScore++;
+                    scores.bl += opt.scores.bl; scores.ff += opt.scores.ff; scores.cp += opt.scores.cp; scores.wz += opt.scores.wz;
+                    currentQ++; renderQuestion();
+                };
+                optionsArea.appendChild(btn);
+            });
+            slideArea.className = 'slide-container slide-in-right';
+            setTimeout(() => slideArea.classList.remove('slide-in-right'), 400);
+        }
+    }
+
+    // --- 大学生专属 SVG 角色画廊 ---
+    function getSVGCharacter(type, theme) {
+        const defs = `<defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${theme}" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="${theme}" stop-opacity="0.3" />
+            </linearGradient>
+            <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="6" flood-opacity="0.15"/></filter>
+        </defs>`;
+
+        const bgShapes = {
+            blob: `<path d="M180,60 C210,90 200,160 170,190 C130,230 70,200 50,160 C30,120 60,50 100,30 C140,10 150,30 180,60 Z" fill="url(#bgGrad)" transform="scale(0.8) translate(30, 20)"/>`,
+            rect: `<rect x="30" y="30" width="160" height="160" rx="35" fill="url(#bgGrad)" transform="rotate(8 110 110)"/>`,
+            circle: `<circle cx="110" cy="110" r="90" fill="url(#bgGrad)"/>`,
+            tri: `<polygon points="110,15 200,180 20,180" fill="url(#bgGrad)"/>`
+        };
+
+        let characterSVG = ""; let bg = "circle";
+
+        switch(type) {
+            case 'bl-wz': // 赛博大佛型学渣
+            case 'wz-bl':
+                bg = 'circle';
+                characterSVG = `
+                    <path d="M 40 210 C 40 130, 180 130, 180 210 Z" fill="${theme}" filter="url(#shadow)"/>
+                    <circle cx="110" cy="85" r="38" fill="#FFDFC4"/>
+                    <circle cx="110" cy="55" r="3" fill="#E5C5A8"/><circle cx="98" cy="60" r="3" fill="#E5C5A8"/><circle cx="122" cy="60" r="3" fill="#E5C5A8"/>
+                    <path d="M 90 95 Q 100 100 110 95 M 110 95 Q 120 100 130 95" fill="none" stroke="#18181B" stroke-width="3"/> <circle cx="150" cy="160" r="15" fill="#D97706" filter="url(#shadow)"/>
+                    <path d="M 145 130 L 155 150" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                `; break;
+
+            case 'wz-ff': // 薛定谔的学霸
+            case 'ff-wz':
+                bg = 'rect';
+                characterSVG = `
+                    <path d="M 50 210 C 50 140, 170 140, 170 210 Z" fill="#3F3F46" filter="url(#shadow)"/>
+                    <polygon points="70,90 60,30 95,60" fill="${theme}"/>
+                    <polygon points="150,90 160,30 125,60" fill="${theme}"/>
+                    <circle cx="110" cy="90" r="40" fill="#FFDFC4"/>
+                    <rect x="80" y="55" width="60" height="20" rx="10" fill="#18181B"/>
+                    <path d="M 90 65 Q 95 60 100 65 M 120 65 Q 125 60 130 65" fill="none" stroke="#FFF" stroke-width="2"/>
+                    <circle cx="90" cy="100" r="5" fill="${theme}"/><circle cx="130" cy="100" r="5" fill="${theme}"/>
+                    <path d="M 100 120 L 120 120" stroke="#18181B" stroke-width="3"/>
+                `; break;
+
+            case 'cp-wz': // 确诊型脆皮大学生
+            case 'wz-cp':
+                bg = 'blob';
+                characterSVG = `
+                    <path d="M 60 210 C 60 140, 160 140, 160 210 Z" fill="#E4E4E7" filter="url(#shadow)"/>
+                    <circle cx="110" cy="85" r="35" fill="#FFDFC4"/>
+                    <rect x="85" y="55" width="50" height="15" rx="3" fill="#60A5FA" opacity="0.8"/>
+                    <rect x="120" y="95" width="20" height="8" transform="rotate(45 120 95)" fill="#FBBF24"/>
+                    <g class="eye-blink"><circle cx="90" cy="100" r="4" fill="#18181B"/><circle cx="130" cy="100" r="4" fill="#18181B"/></g>
+                    <path d="M 170 210 L 170 70 L 150 70 M 150 70 L 150 90" fill="none" stroke="#A1A1AA" stroke-width="4"/>
+                    <rect x="142" y="90" width="16" height="25" rx="3" fill="#FFF" stroke="#A1A1AA" stroke-width="2"/>
+                    <circle cx="150" cy="120" r="2" fill="#60A5FA" class="drip-anim"/>
+                `; break;
+
+            case 'bl-ff': // DDL极限特种兵
+            case 'ff-bl':
+                bg = 'tri';
+                characterSVG = `
+                    <path d="M 40 210 C 40 140, 180 140, 180 210 Z" fill="#18181B" filter="url(#shadow)"/>
+                    <path d="M 70 65 L 150 65 L 140 85 L 80 85 Z" fill="${theme}" filter="url(#shadow)"/>
+                    <circle cx="110" cy="95" r="35" fill="#FFDFC4"/>
+                    <circle cx="95" cy="100" r="8" fill="#EF4444"/><circle cx="125" cy="100" r="8" fill="#EF4444"/>
+                    <path d="M 85 90 L 100 95 M 135 90 L 120 95" stroke="#18181B" stroke-width="3"/>
+                    <path d="M 95 120 L 125 115" stroke="#18181B" stroke-width="3"/>
+                    <rect x="70" y="170" width="80" height="20" fill="#D4D4D8" rx="2" transform="rotate(-10 110 180)"/>
+                    <rect x="75" y="173" width="10" height="5" fill="#A1A1AA" transform="rotate(-10 110 180)"/>
+                `; break;
+
+            case 'ff-cp': // 防御性考前破防者
+            case 'cp-ff':
+                bg = 'tri';
+                characterSVG = `
+                    <path d="M 50 210 C 50 140, 170 140, 170 210 Z" fill="#FCA5A5" filter="url(#shadow)"/>
+                    <path d="M 60 70 L 70 30 L 90 50 L 110 20 L 130 50 L 150 30 L 160 70 Z" fill="${theme}"/>
+                    <circle cx="110" cy="95" r="38" fill="#FFDFC4"/>
+                    <g class="tear-drop"><path d="M 90 105 V 125 M 130 105 V 125" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/></g>
+                    <path d="M 80 95 L 100 100 M 140 95 L 120 100" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="95" y="115" width="30" height="20" rx="10" fill="#18181B"/> `; break;
+
+            case 'bl-cp': // 早八行尸走肉
+            case 'cp-bl':
+                bg = 'blob';
+                characterSVG = `
+                    <path d="M 50 210 C 50 130, 170 130, 170 210 Z" fill="#71717A" filter="url(#shadow)"/>
+                    <circle cx="110" cy="95" r="36" fill="#D4D4D8"/> <circle cx="90" cy="100" r="10" fill="#A1A1AA"/><circle cx="130" cy="100" r="10" fill="#A1A1AA"/>
+                    <path d="M 85 100 L 95 100 M 125 100 L 135 100" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 95 125 Q 110 135 125 125" fill="none" stroke="#18181B" stroke-width="3"/>
+                    <rect x="95" y="160" width="30" height="40" fill="#FFF" rx="3" transform="rotate(15 110 180)"/>
+                    <rect x="90" y="155" width="40" height="5" fill="${theme}" rx="2" transform="rotate(15 110 180)"/>
+                `; break;
+
+            case 'lie-lie': // 虚伪的奖学金演员
+                bg = 'rect';
+                characterSVG = `
+                    <path d="M 50 210 C 50 140, 170 140, 170 210 Z" fill="#18181B" filter="url(#shadow)"/>
+                    <circle cx="110" cy="90" r="35" fill="#E4E4E7"/>
+                    <path d="M 95 90 L 125 90" stroke="#A1A1AA" stroke-width="2"/>
+                    <g transform="translate(10, 5) rotate(10)">
+                        <circle cx="130" cy="90" r="28" fill="#FBBF24" filter="url(#shadow)"/> <path d="M 115 85 Q 120 80 125 85 M 135 85 Q 140 80 145 85" fill="none" stroke="#18181B" stroke-width="2.5"/>
+                        <path d="M 115 100 Q 130 115 145 100" fill="none" stroke="#18181B" stroke-width="2.5"/>
+                    </g>
+                `; break;
+
+            default: // 纯血宿舍黏土人 (兜底)
+                bg = 'circle';
+                characterSVG = `
+                    <path d="M 40 210 Q 110 140 180 210 Z" fill="${theme}" filter="url(#shadow)"/>
+                    <circle cx="110" cy="110" r="45" fill="#FFDFC4"/>
+                    <path d="M 85 110 L 135 110" stroke="#18181B" stroke-width="3"/> `;
+        }
+
+        return `<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            ${defs}${bgShapes[bg]}<g class="float-anim">${characterSVG}</g>
+            <g transform="translate(110, 195)">
+                <rect x="-45" y="-14" width="90" height="28" rx="6" fill="#18181B" filter="url(#shadow)"/>
+                <circle cx="-35" cy="0" r="3.5" fill="#FFFFFF"/>
+                <text x="5" y="5" font-family="sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">${userName.substring(0,8)}</text>
+            </g>
+        </svg>`;
+    }
+
+    function calculateResult() {
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        setTimeout(() => playSound(100, 0.4, 'square', 0.8), 200);
+
+        let primaryKey, secondaryKey;
+        let isLieDetected = (lieScore >= 2); 
+        
+        if(!isLieDetected) {
+            const dimMap = { 'bl': scores.bl, 'ff': scores.ff, 'cp': scores.cp, 'wz': scores.wz };
+            const sortedDims = Object.keys(dimMap).sort((a, b) => dimMap[b] - dimMap[a]);
+            primaryKey = sortedDims[0]; secondaryKey = sortedDims[1];
+        } else {
+            primaryKey = 'lie'; secondaryKey = 'lie';
+        }
+
+        const personalityDB = {
+            'bl-wz': { t: "【赛博大佛型学渣】", th: "#30D6B0", d: "及格万岁，多一分浪费。这题不会，下一题。你已经悟透了大学的真谛，主打一个随波逐流毫无攻击性。" },
+            'wz-bl': { t: "【赛博大佛型学渣】", th: "#30D6B0", d: "及格万岁，多一分浪费。这题不会，下一题。你已经悟透了大学的真谛，主打一个随波逐流毫无攻击性。" },
+            'wz-ff': { t: "【薛定谔的学霸】", th: "#F59E0B", d: "‘完了完了我全都没看！’ 表面呼呼大睡，被窝里打手电筒狂卷。你的每一句‘要挂科了’都是高级凡尔赛。" },
+            'ff-wz': { t: "【薛定谔的学霸】", th: "#F59E0B", d: "‘完了完了我全都没看！’ 表面呼呼大睡，被窝里打手电筒狂卷。你的每一句‘要挂科了’都是高级凡尔赛。" },
+            'cp-wz': { t: "【确诊型脆皮大学生】", th: "#60A5FA", d: "跑五十米进急诊，吃食堂闹肚子，但晚上的冰摇柠檬茶和熬夜蹦迪绝对不能少。一碰就碎，但碎得很顽强。" },
+            'wz-cp': { t: "【确诊型脆皮大学生】", th: "#60A5FA", d: "跑五十米进急诊，吃食堂闹肚子，但晚上的冰摇柠檬茶和熬夜蹦迪绝对不能少。一碰就碎，但碎得很顽强。" },
+            'bl-ff': { t: "【DDL极限特种兵】", th: "#EF4444", d: "只要胆子大，DDL全是假。平时装死，最后一晚双眼通红狂敲键盘创造奇迹。你的效率全靠死线逼迫。" },
+            'ff-bl': { t: "【DDL极限特种兵】", th: "#EF4444", d: "只要胆子大，DDL全是假。平时装死，最后一晚双眼通红狂敲键盘创造奇迹。你的效率全靠死线逼迫。" },
+            'ff-cp': { t: "【防御性考前破防者】", th: "#EC4899", d: "‘啊啊啊知识根本不进脑子啊！’ 精神极其紧绷，一碰就炸毛。复习效率极低，但尖叫声全宿舍最大。" },
+            'cp-ff': { t: "【防御性考前破防者】", th: "#EC4899", d: "‘啊啊啊知识根本不进脑子啊！’ 精神极其紧绷，一碰就炸毛。复习效率极低，但尖叫声全宿舍最大。" },
+            'bl-cp': { t: "【早八行尸走肉】", th: "#71717A", d: "躯体按时坐在了第一排，但灵魂还在床上。每天靠着冰美式续命，双眼无神，随时准备倒地不起。" },
+            'cp-bl': { t: "【早八行尸走肉】", th: "#71717A", d: "躯体按时坐在了第一排，但灵魂还在床上。每天靠着冰美式续命，双眼无神，随时准备倒地不起。" },
+            'lie-lie': { t: "【虚伪的奖学金演员】", th: "#7E22CE", d: "答题太伟光正了！系统判定你根本不诚实。表面上热爱学习热爱劳动，实际上全是人设，建议直接竞选学生会主席。" }
+        };
+
+        const resultKey = `${primaryKey}-${secondaryKey}`;
+        const finalResult = personalityDB[resultKey] || { t: "【纯血宿舍黏土人】", th: "#8B5CF6", d: "四项指标极其平均的摆烂之王。你的大学生活只有床、外卖和游戏。安静得像一尊泥塑。" };
+
+        document.getElementById('resultTitle').innerText = finalResult.t;
+        document.getElementById('resultTitle').style.color = finalResult.th;
+        document.getElementById('resultDesc').innerHTML = `<strong>确诊病理切片：</strong><br>${finalResult.d}`;
+        document.getElementById('badgeLabel').style.background = finalResult.th;
+
+        const defeatRate = (88 + Math.random() * 11.9).toFixed(1);
+        document.getElementById('defeatText').innerText = isLieDetected ? `📈 确诊数据：您的虚伪度击败了全校 100% 的人类。` : `📈 确诊数据：你体内的抽象精神击败了全国 ${defeatRate}% 的大学生。`;
+
+        document.getElementById('svgCanvas').innerHTML = getSVGCharacter(resultKey, finalResult.th);
+
+        const normalize = (val) => Math.min(100, Math.max(10, Math.round((val / 100) * 100) + 10));
+        ['Bl', 'Ff', 'Cp', 'Wz'].forEach(dim => {
+            const barVal = isLieDetected ? 0 : normalize(scores[dim.toLowerCase()]);
+            const barFill = document.getElementById(`bar${dim}`);
+            barFill.style.width = barVal + '%';
+            barFill.style.backgroundColor = finalResult.th; 
+            
+            let currentDisplay = 0;
+            const timer = setInterval(() => {
+                if(currentDisplay >= barVal) { clearInterval(timer); document.getElementById(`txt${dim}`).innerText = barVal; } 
+                else { currentDisplay += 2; document.getElementById(`txt${dim}`).innerText = currentDisplay; }
+            }, 25);
+        });
+    }
+
+    function generatePoster() {
+        const card = document.getElementById('cardBody');
+        const overlay = document.getElementById('posterOverlay');
+        const imgEl = document.getElementById('posterImage');
+        const btn = document.querySelector('.btn-gold');
+        btn.innerText = "生成确诊卡中...";
+        html2canvas(card, { scale: 2, backgroundColor: "#FFFFFF", logging: false }).then(canvas => {
+            imgEl.src = canvas.toDataURL("image/png");
+            overlay.style.display = 'flex';
+            setTimeout(() => overlay.style.opacity = '1', 10);
+            btn.innerText = "📸 生成我的专属图鉴卡";
+        });
+    }
+
+    function closePoster() {
+        document.getElementById('posterOverlay').style.opacity = '0';
+        setTimeout(() => document.getElementById('posterOverlay').style.display = 'none', 300);
+    }
+</script>
+</body>
+</html>
